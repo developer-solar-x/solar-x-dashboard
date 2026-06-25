@@ -1,0 +1,12 @@
+{
+  "jobId": "7e54278d-0e74-48b7-8e64-e3370718d7cb",
+  "name": "solar-x-grants-rebates-monitor",
+  "description": "Monthly scan of federal and Ontario grants, rebates, and hiring incentives relevant to Solar X. Sends WhatsApp summary to Bilal.",
+  "agentId": "main",
+  "totalRuns": 0,
+  "lastRunAt": null,
+  "nextRunAt": "2026-07-01T13:00:00.000Z",
+  "consecutiveErrors": 0,
+  "runs": [],
+  "generatedAt": "2026-06-05T16:42:24.649Z"
+}

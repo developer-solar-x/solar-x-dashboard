@@ -1,0 +1,12 @@
+{
+  "jobId": "915979b2-d3fb-449f-a08a-2fa819c04291",
+  "name": "solar-x-gov-contract-monitor",
+  "description": "Weekly scan of CanadaBuys, MERX, and TendersOnTime for open solar/PV installation RFPs. Sends WhatsApp summary to Bilal.",
+  "agentId": "main",
+  "totalRuns": 0,
+  "lastRunAt": null,
+  "nextRunAt": "2026-06-08T12:17:00.000Z",
+  "consecutiveErrors": 0,
+  "runs": [],
+  "generatedAt": "2026-06-05T16:42:24.649Z"
+}

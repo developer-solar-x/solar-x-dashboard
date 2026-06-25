@@ -1,0 +1,37 @@
+{
+  "jobId": "afb92bdd-ee2a-419d-ad85-cb826f957486",
+  "name": "google-ads-profit-weekly",
+  "description": "Monday 7am ET Google Ads Profit Operator weekly run",
+  "agentId": "growth",
+  "totalRuns": 2,
+  "lastRunAt": "2026-06-04T14:28:40.198Z",
+  "nextRunAt": "2026-06-08T11:45:00.000Z",
+  "consecutiveErrors": 0,
+  "runs": [
+    {
+      "ts": 1780583320198,
+      "status": "ok",
+      "durationMs": 96350,
+      "summary": "---\n\n**Google Ads Weekly Review — SKIPPED (June 4, 2026)**\n\nThis is the **2nd consecutive skip**. Same two blockers in place since May 28:\n\n**Blocker 1 — No Google Ads MCP connector**\nGoogle Ads API is not wired to OpenClaw. Nothing to pull.\n\n**Blocker 2 — No CSV exports**\n`solar-x-os/automation/growth/inputs/google-ads-csv/` is empty. No manual data drop.\n\n**Discord notice also failed** — agent-to-agent messaging is disabled in cron sessions, same as last week.\n\n---\n\n**To unblock — pick one:**\n\n**A (quickest, 5 min)** — Export from Google Ads manually:\n- Reports → Campaigns → last 30 days → CSV\n- Reports → Search terms → last 14 days → CSV\n- Reports → Keywords → last 30 days → CSV\n- Drop all 3 files in `solar-x-os/automation/growth/inputs/google-ads-csv/`\n- Then say \"run the Google Ads weekly review\"\n\n**B (best, one-time setup)** — Wire the Google Ads MCP connector via mcporter. Ask me to walk through it.\n\n**C (for Discord notices)** — Enable agent-to-agent messaging so cron sessions can post to Discord. Two consecutive skips have gone unnotified.\n\nNo spend changed. No campaigns touched. Audit logged. Next cron fires **June 11, 2026 at 10:28 AM ET**.",
+      "error": null,
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1
+      },
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "ts": 1780311600017,
+      "status": "ok",
+      "durationMs": 149094,
+      "summary": "---\n\n**Weekly run complete — status: SKIPPED**\n\n**Week of June 1, 2026**\n\nNo data, no report. Here's the full picture of what happened and what needs to happen:\n\n---\n\n**Why it was skipped**\n\n- No Google Ads MCP connector installed (flagged since 2026-05-28 in SOLAR-X.md)\n- No CSV exports found in `solar-x-os/automation/growth/inputs/google-ads-csv/`\n\n**Discord notice** — attempted, blocked. `tools.agentToAgent.enabled` is `false`, so this cron session can't route through the main agent to reach Discord.\n\n---\n\n**Unblocker checklist (4 items)**\n\n✅ **[Data] Option A — Drop CSV exports (fastest path to a report)**\nDownload from ads.google.com → Reports: Campaign, Search Terms, Keywords CSVs (last 30 days) → drop into `solar-x-os/automation/growth/inputs/google-ads-csv/`\n\n✅ **[Data] Option B — Wire Google Ads MCP connector (permanent fix)**\nInstall + authenticate a Google Ads MCP connector in OpenClaw. Next Monday's cron auto-runs with no manual steps.\n\n✅ **[Messaging] Option C — Enable agent-to-agent messaging**\nSet `tools.agentToAgent.enabled=true` in OpenClaw config so cron sessions can send Discord notices.\n\n✅ **[Messaging] Option D — Create #growth Discord channel**\nBind it to the growth agent so weekly reports have a proper home (SOLAR-X.md notes this is pending).\n\n---\n\n**Audit**\n- Outcome logged → `solar-x-os/memory/outcomes/outcome-log.jsonl`\n- Send attempt logged → `solar-x-os/memory/feedback/channel-sends-log.jsonl`\n- Next scheduled attempt: **Monday June 8, 2026 at 7:00 AM ET**",
+      "error": null,
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1
+      },
+      "model": "claude-sonnet-4-6"
+    }
+  ],
+  "generatedAt": "2026-06-05T16:42:24.648Z"
+}

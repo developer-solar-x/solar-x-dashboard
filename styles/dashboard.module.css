@@ -1,0 +1,591 @@
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+
+.page {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 0 32px;
+  max-width: 100%;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f97316;
+  letter-spacing: -0.01em;
+}
+
+.logoOps {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.updatedAt {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.refreshBtn {
+  font-size: 13px;
+  color: #374151;
+  background: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.refreshBtn:hover { border-color: #9ca3af; }
+
+.logoutLink {
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.logoutLink:hover { color: #374151; }
+
+/* ─── Main content ───────────────────────────────────────────────────────── */
+
+.content {
+  padding: 40px 32px 64px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ─── Section ────────────────────────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 48px;
+}
+
+.sectionHeader {
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+.sectionHelper {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* ─── Stat row ───────────────────────────────────────────────────────────── */
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .statRow { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stat {
+  padding: 20px 0 20px 0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.stat:last-child { border-right: none; }
+.stat:not(:first-child) { padding-left: 24px; }
+
+.statValue {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ─── Status indicators ──────────────────────────────────────────────────── */
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.dotGreen { background: #16a34a; }
+.dotRed   { background: #dc2626; }
+.dotAmber { background: #d97706; }
+.dotGray  { background: #d1d5db; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badgeGreen { background: rgba(22,163,74,0.08); color: #16a34a; }
+.badgeRed   { background: rgba(220,38,38,0.08);  color: #dc2626; }
+.badgeAmber { background: rgba(217,119,6,0.08);  color: #d97706; }
+.badgeGray  { background: rgba(156,163,175,0.08); color: #9ca3af; }
+
+/* ─── Table ──────────────────────────────────────────────────────────────── */
+
+.tableWrap { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  text-align: left;
+  padding: 0 0 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table td {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { color: #0a0a0a; }
+
+/* ─── Pipeline bars ──────────────────────────────────────────────────────── */
+
+.pipelineList { }
+
+.pipelineRow {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 16px;
+}
+
+.pipelineRow:last-child { border-bottom: none; }
+
+.pipelineName {
+  font-size: 13px;
+  color: #374151;
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.pipelineCount {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a0a0a;
+  width: 40px;
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipelineRight {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.barContainer {
+  flex: 1;
+  height: 2px;
+  background: #f0f0f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 2px;
+  background: #0a0a0a;
+  border-radius: 2px;
+}
+
+/* ─── Scheduled Tasks ────────────────────────────────────────────────────── */
+
+.taskList { display: flex; flex-direction: column; }
+
+.taskRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.1s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.taskRow:first-child { border-top: 1px solid #f0f0f0; }
+.taskRow:last-child { border-bottom: none; }
+
+.taskRow:hover { background: #fafafa; }
+.taskRow:hover .taskArrow { opacity: 1; }
+
+.taskLeft { min-width: 0; }
+
+.taskName {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a0a0a;
+  margin-bottom: 2px;
+}
+
+.taskDesc {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 600px;
+}
+
+.taskMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.taskMetaItem {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.taskMetaItem strong {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.taskSummaryPreview {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 6px;
+  font-style: italic;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 640px;
+}
+
+.taskRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.taskArrow {
+  font-size: 12px;
+  color: #9ca3af;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.runDots {
+  display: flex;
+  gap: 3px;
+}
+
+.runDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  cursor: default;
+}
+
+.runDotOk  { background: #16a34a; }
+.runDotErr { background: #dc2626; }
+.runDotUnk { background: #e5e7eb; }
+
+/* ─── AI Cowork ──────────────────────────────────────────────────────────── */
+
+.coworkGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .coworkGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.subSection { margin-top: 24px; }
+
+.subSectionTitle {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.taskCell {
+  font-size: 13px;
+  color: #374151;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emptyState {
+  font-size: 13px;
+  color: #9ca3af;
+  padding: 24px 0;
+}
+
+/* ─── Task Detail ────────────────────────────────────────────────────────── */
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: #6b7280;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.backLink:hover { color: #0a0a0a; }
+
+.detailTitle {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0a0a0a;
+  text-transform: capitalize;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.detailDesc {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 40px;
+}
+
+.detailMetaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detailMetaLabel {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+}
+
+.detailMetaValue {
+  font-size: 13px;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.detailMetaSub {
+  font-size: 11px;
+  color: #d1d5db;
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+
+/* ─── Run list ───────────────────────────────────────────────────────────── */
+
+.runList { display: flex; flex-direction: column; gap: 0; }
+
+.runItem {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 0;
+}
+
+.runItem:first-child { border-top: 1px solid #f0f0f0; }
+.runItem:last-child { border-bottom: none; }
+
+.runHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.runTime {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a0a0a;
+}
+
+.runHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.runMeta {
+  font-size: 12px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.runSummary {
+  margin-top: 12px;
+  padding-left: 16px;
+  border-left: 2px solid #f0f0f0;
+}
+
+.runSummaryPre {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* ─── Login ──────────────────────────────────────────────────────────────── */
+
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 24px;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 340px;
+}
+
+.loginLogo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f97316;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.loginSubtitle {
+  font-size: 13px;
+  color: #9ca3af;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.loginLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.loginInput {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #0a0a0a;
+  outline: none;
+  transition: border-color 0.15s;
+  background: #fff;
+}
+
+.loginInput:focus { border-color: #0a0a0a; }
+
+.loginBtn {
+  width: 100%;
+  background: #0a0a0a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: opacity 0.15s;
+}
+
+.loginBtn:hover { opacity: 0.85; }
+
+.loginError {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 10px;
+  text-align: center;
+}

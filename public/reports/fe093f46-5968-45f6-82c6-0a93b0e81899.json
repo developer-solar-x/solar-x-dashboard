@@ -1,0 +1,64 @@
+{
+  "jobId": "fe093f46-5968-45f6-82c6-0a93b0e81899",
+  "name": "transcript-summarize-daily",
+  "description": "Daily 6am ET Hermes batch on Sales Intelligence/transcripts",
+  "agentId": "cron",
+  "totalRuns": 5,
+  "lastRunAt": "2026-06-01T12:53:38.592Z",
+  "nextRunAt": null,
+  "consecutiveErrors": 5,
+  "runs": [
+    {
+      "ts": 1780318418592,
+      "status": "error",
+      "durationMs": 60067,
+      "summary": null,
+      "error": "cron: isolated agent run stalled before execution start (last phase: runtime-plugins)",
+      "usage": null,
+      "model": null
+    },
+    {
+      "ts": 1780318124577,
+      "status": "error",
+      "durationMs": 60183,
+      "summary": null,
+      "error": "cron: isolated agent run stalled before execution start (last phase: runtime-plugins)",
+      "usage": null,
+      "model": null
+    },
+    {
+      "ts": 1780308000015,
+      "status": "error",
+      "durationMs": 48,
+      "summary": null,
+      "error": "cron payload.model 'anthropic/claude-haiku-4-5' rejected by agents.defaults.models allowlist: anthropic/claude-haiku-4-5 is not in [anthropic/claude-opus-4-6, anthropic/claude-opus-4-7, anthropic/claude-sonnet-4-6]",
+      "usage": null,
+      "model": null
+    },
+    {
+      "ts": 1780221600015,
+      "status": "error",
+      "durationMs": 607941,
+      "summary": "---\n\n## Morning Brief — Transcript Summarize Daily — Sun May 31, 2026 · 6:00 AM\n\n**Batch:** 7 transcripts processed (all from 2026-04-10) | 6 indexed | 1 failed | 33 already indexed\n\n---\n\n### HOT Signals\nNone from this batch.\n\n---\n\n### WARM Signals (2)\n\n**1. `62aa9203` — Sam Morrison — Outgoing — WARM**\nBroad, engaged conversation covering battery systems, rebates, backup power, resale value, savings, and energy efficiency.\n- **Next step:** Follow up within a week to check customer's readiness\n- No location/bill size captured (worth pulling from CRM)\n\n**2. `5a2efb68` — Sam Morrison — Outgoing — WARM**\nRebates and incentives discussion. Neutral tone — no next step set.\n\n---\n\n### Red Flags — ACTION REQUIRED\n\n**`ce86254c` — Sam Morrison (ext 113) — Outgoing — 2026-04-10 — 7:26 min**\n\nTwo red flags are buried in this transcript, but **the row landed in the index malformed** (Hermes wrapped output in an `arguments` key instead of flat JSON). The validator missed it because it only checked for `call_id` presence. **These were NOT auto-escalated as the skill requires.**\n\n| Rule | Evidence |\n|---|---|\n| `install_date_promised` | \"Sam promises an install date in one week.\" |\n| `unsupported_savings_claim` | \"Blaine says they will save 'probably like only be saving like five grand rapid for ten thousand and rebates'\" |\n\n**Recommend:** Read source transcript `2026-04-10_ce86254c-e367-4399-8aa5-b05357cb552d.md` directly before any follow-up with this customer.\n\n---\n\n### Competitor Mentions\nNone detected in this batch.\n\n---\n\n### Schema Anomalies (2 malformed rows in index — not schema-failed to exception queue)\n\n| Call ID | Problem |\n|---|---|\n| `7dc748a2` | Hermes returned raw AssemblyAI metadata object instead of schema output |\n| `ce86254c` | Hermes wrapped output in `{\"arguments\": {...}}` tool-call format — red flags buried inside |\n\nBoth rows should be **removed from the index and re-extracted** (or routed to exception queue). The root cause is the validator checking `call_i…",
+      "error": "Channel is required when multiple channels are configured: discord, whatsapp. Pass --channel <channel> to choose one. Set delivery.channel explicitly or use a main session with a previous channel.",
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1
+      },
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "ts": 1780135200011,
+      "status": "error",
+      "durationMs": 1291473,
+      "summary": "Outcome logged. Now composing the morning brief surface.\n\n---\n\n## Transcript Summarize — Morning Brief\n**Cron fire:** Sat May 30, 2026 · 6:00 AM ET\n**Batch status:** Running in background (PID 67774, ~38 transcripts, est. ~50 min to complete)\n**Direct scan:** 37/38 transcripts read; 1 unreadable (short voicemail, no signal)\n**Source:** April 10–11, 2026 call batch (40 files, 2 previously indexed)\n\n---\n\n### 🔥 HOT Signals (4)\n\n**1. Jodie / Rainer Solutions — Commercial 400kW Project** *(URGENT)*\n- Calls: `27a1bab2` + `fdf23406` (Sam Morrison, outgoing, 100s + 467s)\n- Jodie works for Rainer Solutions, Toronto. Quoting a 400kW solar project (likely 2×200kW units) for a commercial client. Proactively reached out to Solar X for a competing quote. Has the competitor's quote in hand.\n- Sam is positioning to win this from Polaron (see competitor section). Asked Jodie to share the existing quote for review.\n- **Action: Sam to follow up with Jodie ASAP — this is a 400kW commercial deal potentially worth $500K+. Get the Polaron quote and counter it.**\n\n**2. Blaine — Existing Microfit Customer, Battery + Load Displacement Upgrade** *(HIGH)*\n- Calls: `c0f7ee0d` + `ce86254c` (Sam Morrison, outgoing, 455s + 446s)\n- Existing 10kW microfit customer. Has 2 Teslas, wants new battery + LD system. Sam identified the 10kW limit as a blocker and called back same day with a creative solution: swap both inverters for a single 5kW unit with 2:1 DC ratio — confirms with boss it won't affect existing contract.\n- Blaine responded positively. Asking about 20yr inverter warranty (Sam offering to include at discount).\n- **Action: Sam to finalize proposal and send Blaine. This is a warm close — existing customer, engaged, problem-solved same day.**\n\n**3. Ground Mount Couple (Couple with 32k kWh/yr usage)** *(HOT)*\n- Call: `645d445f` (Sam Morrison, outgoing, ~600s)\n- \"We are really interested in the ground mount.\" ~$48–60K range. Husband/wife, high usage, previously working with Abraham (who quoted …",
+      "error": "Channel is required when multiple channels are configured: discord, whatsapp. Pass --channel <channel> to choose one. Set delivery.channel explicitly or use a main session with a previous channel.",
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 2
+      },
+      "model": "claude-sonnet-4-6"
+    }
+  ],
+  "generatedAt": "2026-06-05T16:42:24.647Z"
+}
